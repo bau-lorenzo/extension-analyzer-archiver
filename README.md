@@ -1,5 +1,5 @@
 # Analyzer and Archiver for Extensions
-#### Video Demo: <URL HERE>
+#### Video Demo: https://youtu.be/IqWZJVM_J6g
 #### Description:
 
 This project is a lightweight, fast, and practical command-line tool written in Python to see what is inside folders, check the amount of data present, and create targeted backups.
