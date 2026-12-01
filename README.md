@@ -1,5 +1,6 @@
 # Analyzer and Archiver for Extensions
 #### Video Demo: https://youtu.be/IqWZJVM_J6g
+#### Official Certificate: https://cs50.harvard.edu/certificates/74318949-a700-4cfb-af45-60865f7587a9
 #### Description:
 
 This project is a lightweight, fast, and practical command-line tool written in Python to see what is inside folders, check the amount of data present, and create targeted backups.
