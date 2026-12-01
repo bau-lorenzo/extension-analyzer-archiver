@@ -49,9 +49,14 @@ def scan_folder(path):
     file_extension = {}
     file_names = set()
     for file in path.rglob("*"):
-        if file.is_file():
-            with open(file, "rb") as f:
-                digest = hashlib.file_digest(f, "sha256")
+        if file.is_file() and not file.is_symlink():
+            try:
+                if getattr(file.stat(), "st_file_attributes", 0) & 0x400:
+                    continue
+                with open(file, "rb") as f:
+                    digest = hashlib.file_digest(f, "sha256")
+            except (PermissionError, OSError):
+                continue
             file_hash = digest.hexdigest()
             if file_hash not in file_names:
                 file_names.add(file_hash)
@@ -74,6 +79,7 @@ def scan_file(path):
 
 def show_report(path):
     if path.is_dir():
+        print("Scanning folder, please wait... The program is running.")
         file_extension = scan_folder(path)
     else:
         file_extension = scan_file(path)
